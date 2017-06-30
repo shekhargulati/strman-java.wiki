@@ -12,7 +12,7 @@ For Apache Maven users, please add following to your pom.xml.
     <dependency>
         <groupId>com.shekhargulati</groupId>
         <artifactId>strman</artifactId>
-        <version>0.3.0</version>
+        <version>0.4.0</version>
     </dependency>
 </dependencies>
 ```
@@ -20,7 +20,7 @@ For Apache Maven users, please add following to your pom.xml.
 Gradle users can add following to their build.gradle file.
 
 ```
-compile(group: 'com.shekhargulati', name: 'strman', version: '0.3.0')
+compile(group: 'com.shekhargulati', name: 'strman', version: '0.4.0')
 ```
 
 To learn what we added in the latest version please refer to `./changelog.md`.
@@ -635,4 +635,61 @@ isBlank("test")
 ```java
 underscored("MozTransform")
 // result => "moz_transform")
+```
+
+## zip
+
+`zip` function aggregates the contents of n strings into a single list of tuples.
+
+```java
+zip("abc", "def")
+// result => ["ad", "be", "cf"]
+
+zip("abc", "d")
+// result => ["ad"]
+```
+
+## lines
+
+`lines` split input to lines
+
+```java
+lines("Hello\r\nWorld")
+// result => ["Hello", "World"]
+```
+
+## dasherize
+
+`dasherize` converts a underscored or camelized string into an dasherized one.
+
+```java
+dasherize("the_dasherize_string_method")
+// result => "the-dasherize-string-method"
+```
+
+## humanize
+
+`humanize` converts an underscored, camelized, or dasherized string into a humanized one.
+
+```java
+humanize("the_humanize_method")
+// result => "The humanize method"
+```
+
+## swapCase
+
+`swapCase` returns a copy of the string in which all the case-based characters have had their case swapped.
+
+```java
+swapCase("AaBbCcDdEe")
+// result => "aAbBcCdDeE"
+```
+
+## chop
+
+`chop` chops the input string into parts of length `step`
+
+```java
+chop("whitespace", 3);
+// result => ["whi", "tes", "pac", "e"]
 ```
